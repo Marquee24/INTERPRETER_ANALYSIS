@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CsvPlotter/CsvPlotter.csproj" />
+  <Project Path="INTERPRETER_ANALYSIS/INTERPRETER_ANALYSIS.csproj" />
+  <Project Path="LSS_REPLAY/LSS_REPLAY.csproj" />
+</Solution>

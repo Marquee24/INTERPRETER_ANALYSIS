@@ -1,0 +1,2249 @@
+﻿<Window x:Class="INTERPRETER_ANALYSIS.Start_Analysis_Page"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:INTERPRETER_ANALYSIS"
+        xmlns:LSS="clr-namespace:LSS_REPLAY;assembly=LSS_REPLAY"
+        mc:Ignorable="d"
+        Title="Start_Analysis_Page" Height="450" Width="800">
+    <Grid VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+
+
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" MinHeight="500"/>
+            <RowDefinition Height="5" />
+            <RowDefinition Height="175" MinHeight="100"/>
+        </Grid.RowDefinitions>
+
+
+
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="50"/>
+                <RowDefinition Height="5" />
+                <RowDefinition Height="*" MinHeight="50"/>
+            </Grid.RowDefinitions>
+
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftCol" Width="2*" MinWidth="150"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition x:Name="RightCol"  Width="*" MinWidth="150"/>
+            </Grid.ColumnDefinitions>
+
+            <!--***************************************************************************************************************************************-->
+
+
+
+
+
+            <Grid Grid.Row="0" Grid.RowSpan="3" Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="5" />
+                    <RowDefinition Height="*" />
+
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="5" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition  x:Name="grids_LeftCol" Width="2*" MinWidth="150"/>
+                    <ColumnDefinition Width="5"/>
+                    <ColumnDefinition   x:Name="grids_RightCol"  Width="*" MinWidth="0"/>
+                </Grid.ColumnDefinitions>
+
+
+                <Grid  Grid.RowSpan="6" Grid.ColumnSpan="3" Margin="0,0,-402,0" >
+
+                    <LSS:LSSReplay_US x:Name="lssReplayPage" Visibility="Collapsed" x:FieldModifier="public" Margin="0,0,13,-4"/>
+                </Grid>
+
+
+                <Button  x:Name="milBusFile" x:FieldModifier="public" Visibility="Visible"  Grid.Row="0"  Content="Select MilBus File" HorizontalAlignment="Left" Margin="93,34,0,0" FontSize="30" BorderThickness="2" BorderBrush="Black" Background="Green"   FontWeight="DemiBold"  VerticalAlignment="Top" Width="334" Height="60" Click="MilBusFile_Click"/>
+                <Button  x:Name="arincFile" x:FieldModifier="public"  Content="Select Arinc File" Grid.Row="3"  Visibility="Visible" HorizontalAlignment="Left" Margin="90,32,0,0" FontSize="30" BorderThickness="2" BorderBrush="Black" Background="Green"   FontWeight="DemiBold"  VerticalAlignment="Top" Width="338" Height="60" Click="ArincFile_Click"/>
+                <Button  x:Name="discreteFile" x:FieldModifier="public"  Content="Select Discrete File" Grid.Row="2"  Visibility="Visible" HorizontalAlignment="Left" Margin="90,35,0,0" FontSize="30" BorderThickness="2" BorderBrush="Black" Background="Green"   FontWeight="DemiBold"  VerticalAlignment="Top" Width="338" Height="60" Click="DiscreteFile_Click" />
+                <Button  x:Name="analogFile" x:FieldModifier="public"  Content="Select Analog File" Grid.Row="5"  Visibility="Visible" HorizontalAlignment="Left" Margin="90,28,0,0" FontSize="30" BorderThickness="2" BorderBrush="Black" Background="Green"   FontWeight="DemiBold"  VerticalAlignment="Top" Width="338" Height="60" Click="AnalogFile_Click"  />
+
+
+                <Grid  x:Name="milBusMainGrid" Visibility="Visible" Grid.Row="0" Grid.Column="0" Background="LightBlue" >
+
+                    <DataGrid BorderBrush="Black" BorderThickness="1" IsReadOnly="True" CanUserSortColumns="False" ColumnHeaderHeight="50" Name="milBusRawDataListView" Loaded="MyGrid_LoadedMilBus"    FontSize="20" AutoGenerateColumns="False"  Background="White"   ItemsSource="{Binding recDatasList}" SelectionMode="Extended" SelectionUnit="FullRow" SelectionChanged="MyGrid_SelectionChangedMilBus" Margin="4,4,2,3" RenderTransformOrigin="0.5,0.5">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="Yellow"/>
+                                        <Setter Property="Foreground" Value="Black"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+
+                            <DataGridTextColumn Header="SLNo" Binding="{Binding SLNo}"  FontStyle="Normal"  Width="90" SortMemberPath="SLNo">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="100" Orientation="Horizontal" >
+                                            <TextBlock Text="SLNo "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,74" Width="15" RenderTransformOrigin="1.267,0"/>
+
+                                            <!--<ComboBox Width="100" SelectionChanged="FilterChanged" ItemsSource="{Binding DataContext.SlnoValues , RelativeSource={ RelativeSource AncestorType=Window}}" Height="49"/>-->
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Packet_Count" Binding="{Binding Packet_Count}" FontStyle="Normal" Width="100" SortMemberPath=" Packet_Count">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" >
+                                            <TextBlock Text="Packet_Count "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}"  Width="150" SortMemberPath="Time">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Time "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Message_Type" Binding="{Binding Message_Type}"  Width="170" SortMemberPath="Channel">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Message_Type "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="CMD_Word_1" Binding="{Binding CMD_Word_1}"   Foreground="ForestGreen" Width="160" SortMemberPath="CMD_Word_1">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="CMD_Word_1 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="RT_Address_1" Binding="{Binding RT_Address_1}"  Width="160" SortMemberPath="RT_Address_1">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="RT_Address_1 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Sub_Address_1" Binding="{Binding Sub_Address_1}"  Width="150" SortMemberPath="Sub_Address_1">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Sub_Address_1 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="CMD_Word_2" Binding="{Binding CMD_Word_2}"   Foreground="ForestGreen" Width="160" SortMemberPath="CMD_Word_2">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="CMD_Word_2 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="RT_Address_2" Binding="{Binding RT_Address_2}"  Width="160" SortMemberPath="RT_Address_2">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="RT_Address_2 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Sub_Address_2" Binding="{Binding Sub_Address_2}"  Width="150" SortMemberPath="Sub_Address_2">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Sub_Address_2 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Word1" Binding="{Binding word1}"  Width="90" SortMemberPath="word1">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word1 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word2" Binding="{Binding word2}"  Width="90" SortMemberPath="word2">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word2 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word3" Binding="{Binding word3}"  Width="90" SortMemberPath="word3">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word3 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word4" Binding="{Binding word4}"  Width="90" SortMemberPath="word4">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word4 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word5" Binding="{Binding word5}"  Width="90" SortMemberPath="word5">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word5 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word6" Binding="{Binding word6}"  Width="90" SortMemberPath="word6">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word6 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word7" Binding="{Binding word7}"  Width="90" SortMemberPath="word7">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word7 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word8" Binding="{Binding word8}"  Width="90" SortMemberPath="word8">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word8 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word9" Binding="{Binding word9}"  Width="90" SortMemberPath="word9">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word9 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word10" Binding="{Binding word10}"  Width="90" SortMemberPath="word10">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word10 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word11" Binding="{Binding word11}"  Width="90" SortMemberPath="word11">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word11 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word12" Binding="{Binding word12}"  Width="90" SortMemberPath="word12">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word12 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word13" Binding="{Binding word13}"  Width="90" SortMemberPath="word13">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word13 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word14" Binding="{Binding word14}"  Width="90" SortMemberPath="word14">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word14 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word15" Binding="{Binding word15}"  Width="90" SortMemberPath="word15">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word15 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word16" Binding="{Binding word16}"  Width="90" SortMemberPath="word16">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word16 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word17" Binding="{Binding word17}"  Width="90" SortMemberPath="word17">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word17 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word18" Binding="{Binding word18}"  Width="90" SortMemberPath="word18">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word18 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word19" Binding="{Binding word19}"  Width="90" SortMemberPath="word19">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word19 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word20" Binding="{Binding word20}"  Width="90" SortMemberPath="word20">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word20 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word21" Binding="{Binding word21}"  Width="90" SortMemberPath="word21">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word21 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word22" Binding="{Binding word22}"  Width="90" SortMemberPath="word22">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word22 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word23" Binding="{Binding word23}"  Width="90" SortMemberPath="word23">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word23 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word24" Binding="{Binding word24}"  Width="90" SortMemberPath="word24">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word24 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word25" Binding="{Binding word25}"  Width="90" SortMemberPath="word25">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word25 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word26" Binding="{Binding word26}"  Width="90" SortMemberPath="word26">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word26 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word27" Binding="{Binding word27}"  Width="90" SortMemberPath="word27">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word27 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word28" Binding="{Binding word28}"  Width="90" SortMemberPath="word28">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word28 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word29" Binding="{Binding word29}"  Width="90" SortMemberPath="word29">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word17 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word30" Binding="{Binding word30}"  Width="90" SortMemberPath="word30">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word30 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Word31" Binding="{Binding word31}"  Width="90" SortMemberPath="word31">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word31 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Word32" Binding="{Binding word32}"  Width="90" SortMemberPath="word32">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Word32 "/>
+                                            <Button Content=" " Click="FilterButtonClickMilBus" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+
+                    <Popup x:Name="FilterPopUp" StaysOpen="False" Placement="MousePoint" Grid.ColumnSpan="2"   >
+                        <Border Background="White" BorderBrush="Black" BorderThickness="1" Padding="5" CornerRadius="5">
+                            <Grid MaxHeight="300">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock x:Name="FilterTitleMilBus" FontWeight="Bold"/>
+                                <ListBox x:Name="FilterListBoxMilBus" Grid.Row="0" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                                <Button Content="Apply" Click="ApplyFilterClickMilBus" Background="SkyBlue" Grid.Row="1" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+                            </Grid>
+                        </Border>
+                    </Popup>
+                    <Button x:Name="closeMilBusGrid" Visibility="Collapsed"  Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="32" Margin="844,10,0,0" VerticalAlignment="Top" Width="96" Click="CloseMilBusGrid_Click"/>
+
+                </Grid>
+
+                <Grid  x:Name="discreteMainGrid" Visibility="Visible" Grid.Row="1" Grid.Column="0" Background="LightBlue" Margin="0,0,0,3" Grid.RowSpan="2">
+
+                    <DataGrid BorderBrush="Black" BorderThickness="1" IsReadOnly="True" CanUserSortColumns="False" Loaded="Grid_Loaded_DiscreteRaw" ColumnHeaderHeight="50" Name="discreteRawDataListView" FontSize="20" AutoGenerateColumns="False"  Background="White"   ItemsSource="{Binding recDatasList}" SelectionMode="Extended" SelectionUnit="FullRow" SelectionChanged="Grid_SelectionChanged_DiscreteRaw" Margin="3,9,2,4" RenderTransformOrigin="0.5,0.5">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="Yellow"/>
+                                        <Setter Property="Foreground" Value="Black"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <!--<DataGridTextColumn Header="SLNo" Binding="{Binding SLNo}"   Width="70" />-->
+
+                            <DataGridTextColumn Header="SLNo" Binding="{Binding SLNo}"   FontStyle="Normal"  Width="90" SortMemberPath="SLNo">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="100" Orientation="Horizontal">
+                                            <TextBlock Text="SLNo"/>
+                                            <Button Content=" " Click="FilterButtonClick_DiscreteRaw" Margin="0,10,0,74" Width="15" RenderTransformOrigin="1.267,0"/>
+
+                                            <!--<ComboBox Width="100" SelectionChanged="FilterChanged" ItemsSource="{Binding DataContext.SlnoValues , RelativeSource={ RelativeSource AncestorType=Window}}" Height="49"/>-->
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}"  Width="180" SortMemberPath="Time">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Time "/>
+                                            <Button Content=" " Click="FilterButtonClick_DiscreteRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Channel" Binding="{Binding Channel}"  Width="110" SortMemberPath="Channel">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Channel "/>
+                                            <Button Content=" " Click="FilterButtonClick_DiscreteRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="RawData" Binding="{Binding RawData}" Foreground="ForestGreen" Width="120" SortMemberPath="RawData">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="RawData "/>
+                                            <Button Content=" " Click="FilterButtonClick_DiscreteRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                        </DataGrid.Columns>
+
+
+                    </DataGrid>
+
+                    <Popup x:Name="FilterPopUp_DiscreteRaw" StaysOpen="False" Placement="MousePoint" Grid.RowSpan="2"   >
+                        <Border Background="White" BorderBrush="Black" BorderThickness="1" Padding="5" CornerRadius="5">
+                            <Grid MaxHeight="300">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock x:Name="FilterTitleDiscrete" FontWeight="Bold"/>
+                                <ListBox x:Name="FilterListBox_DiscreteRaw" Grid.Row="0" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                                <Button Content="Apply" Click="ApplyFilterClick_DiscreteRaw" Background="SkyBlue" Grid.Row="1" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+                            </Grid>
+                        </Border>
+                    </Popup>
+
+                    <Button x:Name="closeDiscreteGrid" Visibility="Collapsed"  Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="30" Margin="856,12,0,0" VerticalAlignment="Top" Width="92" Click="CloseDiscreteGrid_Click" RenderTransformOrigin="1.016,0.167"/>
+
+
+                </Grid>
+
+                <Grid  x:Name="arincMainGrid"  Visibility="Collapsed" Grid.Row="3" Grid.Column="0" Background="LightCoral">
+
+                    <DataGrid BorderBrush="Black" BorderThickness="1" IsReadOnly="True" CanUserSortColumns="False" Loaded="Grid_Loaded_ArincRaw" ColumnHeaderHeight="50" Name="arincRawDataListView" FontSize="20" AutoGenerateColumns="False"  Background="White"   ItemsSource="{Binding recDatasList}" SelectionMode="Extended" SelectionUnit="FullRow" SelectionChanged="Grid_SelectionChanged_ArincRaw" Margin="3,5,4,2" RenderTransformOrigin="0.5,0.5">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="Yellow"/>
+                                        <Setter Property="Foreground" Value="Black"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform/>
+                                <SkewTransform AngleY="-0.191"/>
+                                <RotateTransform/>
+                                <TranslateTransform Y="-1.497"/>
+                            </TransformGroup>
+                        </DataGrid.RenderTransform>
+                        <DataGrid.Columns>
+                            <!--<DataGridTextColumn Header="SLNo" Binding="{Binding SLNo}"   Width="70" />-->
+
+                            <DataGridTextColumn Header="SLNo" Binding="{Binding SLNo}"   FontStyle="Normal"  Width="90" SortMemberPath="SLNo">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="100" Orientation="Horizontal">
+                                            <TextBlock Text="SLNo"/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,74" Width="15" RenderTransformOrigin="1.267,0"/>
+
+                                            <!--<ComboBox Width="100" SelectionChanged="FilterChanged" ItemsSource="{Binding DataContext.SlnoValues , RelativeSource={ RelativeSource AncestorType=Window}}" Height="49"/>-->
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Packet_Count" Binding="{Binding Packet_Count}"  Width="160" SortMemberPath=" Packet_Count">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Packet_Count "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}"  Width="150" SortMemberPath="Time">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Time "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Channel" Binding="{Binding Channel}"  Width="110" SortMemberPath="Channel">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Channel "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Label" Binding="{Binding Label}"   Foreground="ForestGreen" Width="90" SortMemberPath="Label">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Label "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="SSM" Binding="{Binding SSM}"  Width="70" SortMemberPath="SSM">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="SSM "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Parity" Binding="{Binding Parity}"  Width="90" SortMemberPath="Parity">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Parity "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Data" Binding="{Binding Data}"  Width="90" SortMemberPath="Data">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Data "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="RawData" Binding="{Binding RawData}" Foreground="ForestGreen" Width="100" SortMemberPath="RawData">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="RawData "/>
+                                            <Button Content=" " Click="FilterButtonClick_ArincRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <!--<DataGridTemplateColumn Header="Filter">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="^" Tag="{Binding RelativeSource={RelativeSource AncestorType=DataGridCell}, Path= Column.SortMemberPath}" Click="FilterButtonClickArinc"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>-->
+
+                            <!--<DataGridTextColumn Header="subBand_of_Auts" Binding="{Binding subBand_of_Auts}" Foreground="ForestGreen" Width="100" SortMemberPath="RawData">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                        <TextBlock Text="subBand_of_Auts "/>
+                                        <Button Content=" " Click="FilterButtonClickArinc" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                -->
+                            <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                            <!--
+                                                <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="guidance_lockon" Binding="{Binding guidance_lockon}" Foreground="ForestGreen" Width="100" SortMemberPath="RawData">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                        <TextBlock Text="Rawguidance_lockonData "/>
+                                        <Button Content=" " Click="FilterButtonClickArinc" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                -->
+                            <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                            <!--
+                                                <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="weapon_inUse" Binding="{Binding weapon_inUse}" Foreground="ForestGreen" Width="100" SortMemberPath="RawData">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                        <TextBlock Text="weapon_inUse "/>
+                                        <Button Content=" " Click="FilterButtonClickArinc" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                -->
+                            <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                            <!--
+                                                <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>-->
+                        </DataGrid.Columns>
+
+
+                    </DataGrid>
+
+                    <Popup x:Name="FilterPopUp_ArincRaw" StaysOpen="False" Placement="MousePoint" Grid.RowSpan="2"   >
+                        <Border Background="White" BorderBrush="Black" BorderThickness="1" Padding="5" CornerRadius="5">
+                            <Grid MaxHeight="300">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock x:Name="FilterTitleArinc" FontWeight="Bold"/>
+                                <ListBox x:Name="FilterListBox_ArincRaw" Grid.Row="0" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                                <Button Content="Apply" Click="ApplyFilterClick_ArincRaw" Background="SkyBlue" Grid.Row="1" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+                            </Grid>
+                        </Border>
+                    </Popup>
+
+                    <Button x:Name="closeArincGrid" Visibility="Collapsed"  Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="30" Margin="856,12,0,0" VerticalAlignment="Top" Width="92" Click="CloseArincGrid_Click" RenderTransformOrigin="1.016,0.167"/>
+
+                </Grid>
+
+                <Grid  x:Name="analogMainGrid" Visibility="Visible" Grid.Row="4" Grid.Column="0" Background="LightBlue" Margin="0,0,0,3" Grid.RowSpan="2">
+                    <DataGrid BorderBrush="Black" BorderThickness="1" IsReadOnly="True" CanUserSortColumns="False" Loaded="Grid_Loaded_AnalogRaw" ColumnHeaderHeight="50" Name="analogRawDataListView" FontSize="20" AutoGenerateColumns="False"  Background="White"   ItemsSource="{Binding recDatasList}" SelectionMode="Extended" SelectionUnit="FullRow" SelectionChanged="Grid_SelectionChanged_AnalogRaw" Margin="3,9,2,4" RenderTransformOrigin="0.5,0.5">
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="Yellow"/>
+                                        <Setter Property="Foreground" Value="Black"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <!--<DataGridTextColumn Header="SLNo" Binding="{Binding SLNo}"   Width="70" />-->
+
+                            <DataGridTextColumn Header="SLNo" Binding="{Binding SLNo}"   FontStyle="Normal"  Width="90" SortMemberPath="SLNo">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="100" Orientation="Horizontal">
+                                            <TextBlock Text="SLNo"/>
+                                            <Button Content=" " Click="FilterButtonClick_AnalogRaw" Margin="0,10,0,74" Width="15" RenderTransformOrigin="1.267,0"/>
+
+                                            <!--<ComboBox Width="100" SelectionChanged="FilterChanged" ItemsSource="{Binding DataContext.SlnoValues , RelativeSource={ RelativeSource AncestorType=Window}}" Height="49"/>-->
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+
+                            <DataGridTextColumn Header="Time" Binding="{Binding Time}"  Width="180" SortMemberPath="Time">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Time "/>
+                                            <Button Content=" " Click="FilterButtonClick_AnalogRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Channel" Binding="{Binding Channel}"  Width="110" SortMemberPath="Channel">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="Channel "/>
+                                            <Button Content=" " Click="FilterButtonClick_AnalogRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="RawData" Binding="{Binding RawData}" Foreground="ForestGreen" Width="120" SortMemberPath="RawData">
+                                <DataGridTextColumn.HeaderTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Height="99" Orientation="Horizontal" Width="164">
+                                            <TextBlock Text="RawData "/>
+                                            <Button Content=" " Click="FilterButtonClick_AnalogRaw" Margin="0,10,0,73" Width="15" RenderTransformOrigin="1.267,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTextColumn.HeaderTemplate>
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                    <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Background" Value="Yellow"/>
+                                                <Setter Property="Foreground" Value="Black"/>
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+
+                        </DataGrid.Columns>
+
+
+                    </DataGrid>
+
+                    <Popup x:Name="FilterPopUp_AnalogRaw" StaysOpen="False" Placement="MousePoint" Grid.RowSpan="2"   >
+                        <Border Background="White" BorderBrush="Black" BorderThickness="1" Padding="5" CornerRadius="5">
+                            <Grid MaxHeight="300">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock x:Name="FilterTitleAnalog" FontWeight="Bold"/>
+                                <ListBox x:Name="FilterListBox_AnalogRaw" Grid.Row="0" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                                <Button Content="Apply" Click="ApplyFilterClick_AnalogRaw" Background="SkyBlue" Grid.Row="1" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+                            </Grid>
+                        </Border>
+                    </Popup>
+
+                    <Button x:Name="closeAnalogGrid" Visibility="Collapsed"  Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="30" Margin="856,12,0,0" VerticalAlignment="Top" Width="92" Click="CloseAnalogGrid_Click" RenderTransformOrigin="1.016,0.167"/>
+
+                </Grid>
+
+                <Grid x:Name="arincMainEngView" Visibility="Visible" Grid.Row="3"  Grid.Column="2" Background="LightGreen" >
+                    <Button x:Name="closeArincGridEng" Background="Azure" Visibility="Collapsed"  FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="30" Margin="868,6,0,0" VerticalAlignment="Top" Width="92" RenderTransformOrigin="-0.946,0.967" Click="CloseArincGridEng_Click"/>
+                    <Button Content="Watch"  Visibility="Collapsed" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="30" FontSize="20" Margin="412,10,0,0" VerticalAlignment="Top" Width="140"  RenderTransformOrigin="1.162,0.423" Grid.ColumnSpan="3"/>
+                    <Button Content=">>" Visibility="Collapsed" FontSize="25" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="40" Margin="466,242,0,0" VerticalAlignment="Top" Width="70" Click="SelectAll_Button_ClickArincEng" RenderTransformOrigin="-3.653,0.634"/>
+                    <Button Content=">>" Visibility="Collapsed"  FontSize="25" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="44" Margin="458,294,0,0" VerticalAlignment="Top" Width="70" Click="DeSelectAll_Button_ClickArincEng" RenderTransformOrigin="-0.649,0.395">
+                        <Button.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform ScaleX="-1"/>
+                                <SkewTransform/>
+                                <RotateTransform/>
+                                <TranslateTransform X="170.052"/>
+                            </TransformGroup>
+                        </Button.RenderTransform>
+                    </Button>
+                    <DataGrid Name="filterGridArincEng" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding filterIcdGridListArincEng}" LoadingRow="filterGrid_ColoringRowArincEng" FontSize="20" Background="White" Margin="4,2,4,6" SelectionChanged="FilterGrid_SelectionChanged_ArincEng">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="SL_No"  FontSize="20" Binding="{Binding Sl_No}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="Label">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Channel"  FontSize="20" Binding="{Binding source}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="source">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Parameter" Binding="{Binding paramName}" Foreground="Black" FontWeight="SemiBold"   Width="100" SortMemberPath="paramName"/>
+                            <DataGridTextColumn Header="Label"  FontSize="20" Binding="{Binding Label}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="Label">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="StartBit" Binding="{Binding startBit}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="startBit"/>
+                            <DataGridTextColumn Header="Width" Binding="{Binding width}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="width"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button x:Name="addArinc_MilEngValues" Visibility="Collapsed" Content="Add"  FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top" Width="119" Grid.Column="2" Margin="81,14,0,0" Height="38" Click="AddArinc_MilEngValues_Click" />
+
+                </Grid>
+
+                <Grid x:Name="milBusMainEngView" Grid.Row="0" Grid.Column="2" Visibility="Visible"  Background="LightGreen">
+                    <DataGrid Name="filterGridMilBusEng"  IsReadOnly="True" LoadingRow="filterGrid_ColoringRowMilBusEng"  AutoGenerateColumns="False" ItemsSource="{Binding filterIcdGridListMilBusEng}" FontSize="20" Background="White" Margin="5,5,4,8" SelectionChanged="FilterGrid_SelectionChangedMilBusEng">
+
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Sl_No"  FontSize="20" Binding="{Binding Sl_No}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="Sl_No">
+
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Parameter" Binding="{Binding paramName}" Foreground="Black" FontWeight="SemiBold"   Width="100" SortMemberPath="paramName"/>
+
+
+                            <DataGridTextColumn Header="Label"  FontSize="20" Binding="{Binding Label}" Foreground="Black" FontWeight="SemiBold" Width="150" SortMemberPath="Reg_SA_Label">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="StartBit" Binding="{Binding startBit}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="startBit"/>
+                            <DataGridTextColumn Header="Width" Binding="{Binding width}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="width"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                </Grid>
+
+                <Grid x:Name="discreteMainEngView" Visibility="Visible" Grid.Row="2"  Grid.Column="2" Background="LightGreen" >
+                    <Button x:Name="closeDiscreteGridEng" Background="Azure" Visibility="Collapsed"  FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="30" Margin="868,6,0,0" VerticalAlignment="Top" Width="92" RenderTransformOrigin="-0.946,0.967" Click="CloseDiscreteGridEng_Click"/>
+                    <Button Content="Watch"  Visibility="Collapsed" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="30" FontSize="20" Margin="412,10,0,0" VerticalAlignment="Top" Width="140"  RenderTransformOrigin="1.162,0.423" Grid.ColumnSpan="3"/>
+                    <Button Content=">>" Visibility="Collapsed" FontSize="25" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="40" Margin="466,242,0,0" VerticalAlignment="Top" Width="70" Click="SelectAll_Button_ClickDiscreteEng" RenderTransformOrigin="-3.653,0.634"/>
+                    <Button Content=">>" Visibility="Collapsed"  FontSize="25" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="44" Margin="458,294,0,0" VerticalAlignment="Top" Width="70" Click="DeSelectAll_Button_ClickDiscreteEng" RenderTransformOrigin="-0.649,0.395">
+                        <Button.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform ScaleX="-1"/>
+                                <SkewTransform/>
+                                <RotateTransform/>
+                                <TranslateTransform X="170.052"/>
+                            </TransformGroup>
+                        </Button.RenderTransform>
+                    </Button>
+                    <DataGrid Name="filterGridDiscreteEng" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding filterIcdGridListDiscreteEng}" LoadingRow="filterGrid_ColoringRowDiscreteEng" FontSize="20" Background="White" Margin="4,2,4,6" SelectionChanged="FilterGrid_SelectionChanged_DiscreteEng">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="SL_No"  FontSize="20" Binding="{Binding Sl_No}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="Label">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Channel"  FontSize="20" Binding="{Binding source}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="source">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Parameter" Binding="{Binding paramName}" Foreground="Black" FontWeight="SemiBold"   Width="100" SortMemberPath="paramName"/>
+
+
+                            <DataGridTextColumn Header="StartBit" Binding="{Binding startBit}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="startBit"/>
+                            <DataGridTextColumn Header="Width" Binding="{Binding width}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="width"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button x:Name="addArinc_DiscreteEngValues" Visibility="Collapsed" Content="Add"  FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top" Width="119" Grid.Column="2" Margin="81,14,0,0" Height="38" Click="AddArinc_DiscreteEngValues_Click" />
+
+                </Grid>
+
+                <Grid x:Name="analogMainEngView" Visibility="Visible" Grid.Row="5"  Grid.Column="2" Background="LightGreen" >
+                    <Button x:Name="closeAnalogGridEng" Background="Azure" Visibility="Collapsed"  FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="30" Margin="868,6,0,0" VerticalAlignment="Top" Width="92" RenderTransformOrigin="-0.946,0.967" Click="CloseAnalogGridEng_Click"/>
+                    <Button Content="Watch"  Visibility="Collapsed" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="30" FontSize="20" Margin="412,10,0,0" VerticalAlignment="Top" Width="140"  RenderTransformOrigin="1.162,0.423" Grid.ColumnSpan="3"/>
+                    <Button Content=">>" Visibility="Collapsed" FontSize="25" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="40" Margin="466,242,0,0" VerticalAlignment="Top" Width="70" Click="SelectAll_Button_ClickAnalogEng" RenderTransformOrigin="-3.653,0.634"/>
+                    <Button Content=">>" Visibility="Collapsed"  FontSize="25" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" Height="44" Margin="458,294,0,0" VerticalAlignment="Top" Width="70" Click="DeSelectAll_Button_ClickAnalogEng" RenderTransformOrigin="-0.649,0.395">
+                        <Button.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform ScaleX="-1"/>
+                                <SkewTransform/>
+                                <RotateTransform/>
+                                <TranslateTransform X="170.052"/>
+                            </TransformGroup>
+                        </Button.RenderTransform>
+                    </Button>
+                    <DataGrid Name="filterGridAnalogEng" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding filterIcdGridListAnalogEng}" LoadingRow="filterGrid_ColoringRowAnalogEng" FontSize="20" Background="White" Margin="4,2,4,6" SelectionChanged="FilterGrid_SelectionChanged_AnalogEng">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="SL_No"  FontSize="20" Binding="{Binding Sl_No}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="Label">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Channel"  FontSize="20" Binding="{Binding source}" Foreground="Black" FontWeight="SemiBold" Width="60" SortMemberPath="source">
+
+                            </DataGridTextColumn>
+
+                            <DataGridTextColumn Header="Parameter" Binding="{Binding paramName}" Foreground="Black" FontWeight="SemiBold"   Width="100" SortMemberPath="paramName"/>
+
+
+                            <DataGridTextColumn Header="StartBit" Binding="{Binding startBit}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="startBit"/>
+                            <DataGridTextColumn Header="Width" Binding="{Binding width}" Foreground="Black" FontWeight="SemiBold"   Width="50" SortMemberPath="width"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <Button x:Name="addArinc_AnalogEngValues" Visibility="Collapsed" Content="Add"  FontSize="24" HorizontalAlignment="Left" VerticalAlignment="Top" Width="119" Grid.Column="2" Margin="81,14,0,0" Height="38" Click="AddArinc_AnalogEngValues_Click" />
+
+                </Grid>
+
+                <GridSplitter x:Name="Grids_column_0" x:FieldModifier="public" Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ShowsPreview="True" Background="White"/>
+                <GridSplitter x:Name="Grids_column_2" x:FieldModifier="public" Grid.Row="3" Grid.RowSpan="3" Grid.Column="1" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ShowsPreview="True" Background="White"/>
+                <GridSplitter x:Name="Grids_row_0" x:FieldModifier="public" Grid.Row="1" Grid.ColumnSpan="3" Grid.Column="0" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" ShowsPreview="True"  Background="White"/>
+                <GridSplitter x:Name="Grids_row_1" x:FieldModifier="public" Grid.Row="4" Grid.ColumnSpan="3" Grid.Column="0" Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" ShowsPreview="True"  Background="White" />
+
+
+            </Grid>
+
+            <Grid x:Name="CombinedMainEngValuesView" Grid.Row="0" Grid.Column="2" Visibility="Visible"  Background="LightGreen" Margin="0,0,0,2" Grid.RowSpan="3">
+                <Button x:Name="closeMilBusGridEng" Visibility="Collapsed"  Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Height="34" Margin="713,8,0,0" VerticalAlignment="Top" Width="94" Click="CloseMilBusGridEng_Click" RenderTransformOrigin="-0.191,1.147"/>
+                <Button  Content="Prameter View"  HorizontalAlignment="Left" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="30" FontSize="20" Margin="5,3,0,0" VerticalAlignment="Top" Width="151" Click="ParameterView_Watch_Button_ClickCombinedEng" RenderTransformOrigin="1.162,0.423"/>
+
+                <Button  Content="Prameter Grid View"  Visibility="Collapsed" HorizontalAlignment="Left" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="36" FontSize="20" Margin="177,-1,0,0" VerticalAlignment="Top" Width="196" Click="ParameterGridView_Watch_Button_ClickCombinedEng" />
+
+                <DataGrid Name="combinedInterfaceEngFilterGrid"  LoadingRow="filterGrid1_ColoringRowMilBusEng" AutoGenerateColumns="False" ItemsSource="{Binding filterIcdGridListMilBuscEng}" FontSize="20" Background="White" Margin="5,44,8,6" SelectionChanged="CombinedInterface_SelectionChanged" RenderTransformOrigin="0.5,0.5">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="labelColoumnMilBus" Header="Label" Binding="{Binding Label}" Foreground="Black" FontWeight="SemiBold"   Width="150" />
+                        <DataGridTextColumn Header="Parameter" Binding="{Binding paramName}" Foreground="Black" FontWeight="SemiBold"   Width="450" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button Content="Clear" x:Name="clearParametrs" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  FontSize="20" Background="Azure" HorizontalAlignment="Left" Margin="308,2,0,0" VerticalAlignment="Top" Width="75" Height="31" Click="ClearParametrs_Click"/>
+                <Button x:Name="deSelectAllParam" Content="DeSelect All"   FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  FontSize="20" Background="Azure" HorizontalAlignment="Left" Margin="172,2,0,0" VerticalAlignment="Top" Width="124" Height="30" Click="DeSelectAllParam_Click_1"/>
+                <Button x:Name="selectAllParam" Content="Select All" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  FontSize="20" Background="Azure" HorizontalAlignment="Left" Margin="173,2,0,0" VerticalAlignment="Top" Width="122" Height="30" Click="SelectAllParam_Click"/>
+
+
+            </Grid>
+
+
+            <Grid x:Name="parameterGrid" Grid.Row="0" Grid.Column="2" Grid.RowSpan="3" Visibility="Collapsed" Background="AliceBlue">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DataGrid x:Name="ParamHeaderGrid" HeadersVisibility="Column" IsReadOnly="True" Height="30" Grid.Row="0"   AutoGenerateColumns="False"/>
+                <DataGrid x:Name="ParamBinaryGrid" HeadersVisibility="Column" ItemsSource="{Binding parameterGridViewDict}"  IsReadOnly="True" Grid.Row="1" AutoGenerateColumns="False"/>
+            </Grid>
+
+
+            <Grid x:Name="combinedInterfaceEngValuesgrid" Visibility="Visible" VirtualizingPanel.VirtualizationMode="Recycling"  Grid.Row="0" Grid.Column="2" Grid.RowSpan="3"  Background="SkyBlue">
+
+                <Grid x:Name="combinedInterfaceEngValuesgridButtons"  VerticalAlignment="Stretch" HorizontalAlignment="Stretch"  Grid.Row="0" Visibility="Visible" Margin="-6,16,6,-1">
+                    <!--<Rectangle  HorizontalAlignment="Right" Cursor="SizeWE" Fill="Transparent" MouseLeftButtonDown="window_initiateWidenMilBusEng" MouseLeftButtonUp="window_endWidenMilBusEng" MouseMove="window_WidenMilBusEng" Width="974" Margin="-8,0,0,0"/>-->
+                    <Button x:Name="closeTransitionWindowMil" FontSize="12" Visibility="Visible"  Background="Coral" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" VerticalAlignment="Top"  HorizontalAlignment="Left"  Margin="530,4,-186,0"  RenderTransformOrigin="2.572,2.305"  Height="26" Click="CloseCombinedInterfaceGridValuesWindow_Click" Width="52" />
+                    <Button  x:Name="nextTransitionMilBus" Background="Azure" FontSize="12" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Next Transition" VerticalAlignment="Top"  HorizontalAlignment="Left"  Margin="420,3,-118,0" Click="NextTransitionCombinedInterface_Click" Height="24" RenderTransformOrigin="0.674,0.722" Width="94"/>
+                    <Button  x:Name="previousTransitionMilBus" FontSize="12" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="PreviousTransition" VerticalAlignment="Top"     HorizontalAlignment="Left"  Margin="9,4,0,0"  Height="23" Click="PreviousTransitioncombinedInterface_Click" RenderTransformOrigin="-0.464,0.583" />
+                    <ComboBox  x:Name="comboParametersCombinedInterface" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" SelectionChanged="comboInterfaceParametersSelectionChanged"  HorizontalAlignment="Left"  VerticalAlignment="Top" Margin="126,0,-9,0" Height="27" RenderTransformOrigin="0.5,0.5" Width="279"/>
+                    <ComboBox x:Name="comboBox_EventLogs"
+          Background="Azure"
+          ItemsSource="{Binding EventLogs}"
+          DisplayMemberPath="EventText"
+          FontWeight="Bold"
+          BorderThickness="2"
+          BorderBrush="Black"
+          HorizontalAlignment="Left"
+          VerticalAlignment="Top"
+          Margin="11,61,0,0"
+          Height="27"
+          Width="259"
+          SelectionChanged="ComboEventLogCombinedInterface_SelectionChanged"/>
+
+                    <Button x:Name="editEventLog"
+        Content="Edit"
+        FontSize="12"
+        FontWeight="Bold"
+        Background="Azure"
+        BorderThickness="2"
+        BorderBrush="Black"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Margin="278,61,0,0"
+        Height="27"
+        Width="50"
+        Click="EditEventLog_Click"/>
+
+                    <Button x:Name="deleteEventLog"
+        Content="Delete"
+        FontSize="12"
+        FontWeight="Bold"
+        Background="Coral"
+        BorderThickness="2"
+        BorderBrush="Black"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Margin="333,61,0,0"
+        Height="27"
+        Width="60"
+        Click="DeleteEventLog_Click"/>
+                    <!--<ComboBox  x:Name="comboParametersArincEng" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" SelectionChanged="comboParametersSelectionChangedArincEng" VerticalAlignment="Top"  Margin="124,19,346,0"  Width="437" Height="36" RenderTransformOrigin="-0.464,0.583"/>-->
+                    <Button x:Name="displayHexaDecimalValue" Content="HexaDecimal" FontSize="12" HorizontalAlignment="Left" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="25"  Margin="8,33,0,0" VerticalAlignment="Top" Width="81"  RenderTransformOrigin="1.162,0.423" Click="DisplayHexaDecimalValue_Click"   />
+                    <Button x:Name="displayBinaryValue" Content="Binary"  FontSize="12" HorizontalAlignment="Left" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="26"  Margin="93,33,0,0" VerticalAlignment="Top" Width="46"  RenderTransformOrigin="1.162,0.423" Click="DisplayBinaryValue_Click"  />
+                    <Button x:Name="displaydecimalValue" Content="Decimal" FontSize="12" HorizontalAlignment="Left" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="27"  Margin="143,32,0,0" VerticalAlignment="Top" Width="56"  RenderTransformOrigin="1.162,0.423" Click="DisplaydecimalValue_Click"  />
+                    <Button x:Name="displayOctalValue" Content="Octal" FontSize="12" HorizontalAlignment="Left" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="27"  Margin="206,32,0,0" VerticalAlignment="Top" Width="39"  RenderTransformOrigin="1.162,0.423" Click="DisplayOctalValue_Click"   />
+                    <Button x:Name="displayEngineeringValue" Content="Engineering" FontSize="12" HorizontalAlignment="Left" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="28"  Margin="252,32,0,0" VerticalAlignment="Top" Width="77"  RenderTransformOrigin="1.162,0.423" Click="DisplayEngineeringValue_Click" />
+                    <Button x:Name="displayRawValue" Visibility="Collapsed" Content="Raw" FontSize="12" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="29"  Margin="335,31,0,0" VerticalAlignment="Top"  Width="39"  RenderTransformOrigin="1.162,0.423" Click="DisplayRawValue_Click" HorizontalAlignment="Left" />
+                    <Button x:Name="displayFullRawValue" Content="RawData"  FontSize="12" Background="Azure" HorizontalAlignment="Left" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Height="29"  Margin="337,31,0,0" VerticalAlignment="Top"  Click="DisplayFullRawValue_Click"/>
+                    <Button Content="CheckBounds" HorizontalAlignment="Left" Visibility="Collapsed"  BorderThickness="2" BorderBrush="Black"  Height="29"  Margin="337,62,-29,0" VerticalAlignment="Top" Width="88" RenderTransformOrigin="0.344,0.63" Background="Azure" FontWeight="Bold" Click="Bounds_Click"/>
+                    <TextBox x:Name="currentSelectedFormat" FontSize="15"  Foreground="Black" Background="Green" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Visibility="Visible" HorizontalAlignment="Left" Height="26" Margin="404,32,-162,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="154"/>
+                    <Button x:Name="lookUpTable"  Visibility="Collapsed" Content="LookUp_Table" FontSize="12" FontWeight="Bold"  Background="Azure" BorderThickness="2" BorderBrush="Black"  Height="29" Width="79" HorizontalAlignment="Left" Margin="507,61,-190,0" VerticalAlignment="Top"  Click="LookUpTable_Click"/>
+                    <Button x:Name="replay" Content="Replay Session" FontSize="12" Visibility="Collapsed" FontWeight="Bold"  Background="Azure" BorderThickness="2" BorderBrush="Black"  Height="29" Width="89" HorizontalAlignment="Left" Margin="607,59,-300,0" VerticalAlignment="Top" Click="Replay_Click" />
+                    <Button x:Name="plotView" Content="PlotView" HorizontalAlignment="Left" Margin="400,65,0,0" VerticalAlignment="Top" Width="63" Click="plotView_Click"/>
+
+                    <!--<GridSplitter Grid.Row="0" Grid.RowSpan="3" Grid.Co
+                    lumn="1" Width="5" ResizeBehavior="PreviousAndNext" ShowsPreview="True" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Columns" Background="Gray"/>-->
+
+                </Grid>
+                <!--LoadingRow="filterGridMilBusEngValuesLoadingRow"-->
+                <DataGrid Name="selected_InterfaceEngValues_DataGrid"
+          ItemsSource="{Binding rowData_Interface_DecData_modify}"
+          AutoGenerateColumns="False"
+          MouseDoubleClick="AddEventLog_Click"
+          SelectionChanged="MyGrid_SelectionChangedMilBusValues"
+          IsReadOnly="True"
+          CanUserSortColumns="True"
+          HeadersVisibility="Column"
+          RowHeaderWidth="0"
+          ColumnHeaderHeight="50"
+          SelectionMode="Extended"
+          SelectionUnit="FullRow"
+          FontSize="20"
+          Background="White"
+          Margin="8,108,7,4"
+          EnableRowVirtualization="True"
+          EnableColumnVirtualization="True"
+          VirtualizingPanel.IsVirtualizing="True"
+          VirtualizingPanel.VirtualizationMode="Recycling">
+                    <!--<DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="Yellow"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>-->
+
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background" Value="White"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="Yellow"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
+
+
+                </DataGrid >
+
+
+            </Grid>
+
+            <GridSplitter x:Name="Grids_column_1" x:FieldModifier="public" Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Width="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ShowsPreview="True" Background="White"/>
+        </Grid>
+
+        <Grid  x:Name="sliderGridView" VerticalAlignment="Stretch" Visibility="Visible" HorizontalAlignment="Stretch" Grid.Row="2" Background="Black">
+            <Slider x:Name="timeSlider" Cursor="Hand" Minimum="0" TickFrequency="1" Foreground="Black"  Visibility="Visible"  IsSnapToTickEnabled="True" ValueChanged="Timeslider_ValueChanged" RenderTransformOrigin="0.517,1.057" Margin="88,8,52,150"/>
+            <Button x:Name="btn_SyncSlider" Content="SyncSlider" BorderThickness="2" BorderBrush="Black"  Background="Azure" FontWeight="Bold" HorizontalAlignment="Left" FontSize="18"  Margin="706,25,0,0" VerticalAlignment="Top" Visibility="Collapsed" Click="btn_SliderSync_Click" Width="130"  Height="30"  />
+            <Button x:Name="call_ArincDecode" Content="ArincDecode"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Azure" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="153,60,0,0" VerticalAlignment="Top" Width="138" Click="CallArincDecode_Click" />
+            <Button x:Name="call_MilBusDecode" x:FieldModifier="public" Content="MilDecode"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Azure" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="7,61,0,0" VerticalAlignment="Top" Width="122" Click="CallMilBusDecode_Click"/>
+            <Button x:Name="btn_SyncMilBus" x:FieldModifier="public"  Content="SyncMilBus"  BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="18" Background="Azure" FontWeight="Bold"  Margin="7,93,0,0" Visibility="Collapsed" Click="btn_MilBusSync_Click" Width="123" Height="30"/>
+
+
+            <Button x:Name="btn_SyncArinc" Content="SyncArinc"  BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" VerticalAlignment="Top"  FontSize="18" Background="Azure" FontWeight="Bold"  Margin="153,92,0,0" Visibility="Collapsed" Click="btn_ArincSync_Click" Width="139"  />
+            <Button x:Name="KAM500Replay"  Visibility="Collapsed" BorderThickness="2" BorderBrush="Black" Content="KAM500Replay" HorizontalAlignment="Left" Margin="938,122,0,0"  FontSize="18" Background="Green" FontWeight="Bold" VerticalAlignment="Top" Width="135" Height="30" Click="KAM500Replay_Click"/>
+            <Button x:Name="call_DiscreteDecode" Content="DiscreteDecode"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Azure" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="322,60,0,0" VerticalAlignment="Top" Width="161" Click="CallDiscreteDecode_Click" />
+            <Button x:Name="btn_SyncDiscrete" Content="SyncDiscrete"  BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" VerticalAlignment="Top"  FontSize="18" Background="Azure" FontWeight="Bold"  Height="30" Margin="322,93,0,0" Visibility="Collapsed" Click="btn_DiscreteSync_Click" Width="160"  />
+            <Button x:Name="btn_SyncAnalog" Content="SyncAnalog"  BorderThickness="2" BorderBrush="Black" HorizontalAlignment="Left" VerticalAlignment="Top"  FontSize="18" Background="Azure" FontWeight="Bold" Height="30"  Margin="511,93,0,0" Visibility="Collapsed" Click="btn_AnalogSync_Click" Width="154"  />
+            <Button x:Name="call_AnalogDecode" Content="AnalogDecode"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Azure" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="512,62,0,0" VerticalAlignment="Top" Width="151" Click="CallAnalogDecode_Click" />
+
+
+
+            <TextBox x:Name="sliderMinTime" FontSize="18" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Visibility="Visible" HorizontalAlignment="Left" Height="30" Margin="2,27,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="190"/>
+            <TextBox x:Name="sliderMaxTime" FontSize="18" Background="Azure" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Visibility="Visible"  HorizontalAlignment="Left" Height="30" Margin="982,26,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="204"/>
+            <TextBox x:Name="fileName" x:FieldModifier="public" FontSize="18" Background="Azure" TextAlignment="Center" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Visibility="Visible"  HorizontalAlignment="Left" Height="30" Margin="347,24,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="354" TextChanged="FileName_TextChanged"/>
+
+            <Button x:Name="Replay_AEMCU" x:FieldModifier="public" Content="Replay"  BorderThickness="2"  BorderBrush="Black" FontSize="18" Background="Green" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="940,124,0,0" VerticalAlignment="Top" Width="110" Click="Replay_Click" />
+
+            <Button x:Name="Select_MilBusRecorded_Data" x:FieldModifier="public" Content="SelectMilData"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Green" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="7,125,0,0" VerticalAlignment="Top" Width="123" Click="Select_MilBusRecorded_Data_Click" />
+            <Button x:Name="Select_ArincRecorded_Data" x:FieldModifier="public"  Content="SelectArincData"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Green" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="153,126,0,0" VerticalAlignment="Top" Width="140" Click="Select_ArincRecorded_Data_Click" />
+            <Button x:Name="Select_DiscreteRecorded_Data" x:FieldModifier="public"  Content="SelectDiscreteData"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Green" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="322,127,0,0" VerticalAlignment="Top" Width="164" Click="Select_DiscreteRecorded_Data_Click" />
+            <Button x:Name="btn_SyncParameters" Content="SyncInterface" BorderThickness="2" BorderBrush="Black"  Background="Azure" FontWeight="Bold" HorizontalAlignment="Left" FontSize="18" VerticalAlignment="Top"  Margin="840,25,0,0" Visibility="Collapsed"  Width="135" RenderTransformOrigin="0.762,1.538" Click="btn_SyncInterface_Click" Height="30"  />
+            <Button x:Name="generateReport" Content="GenerateReport" FontSize="18" FontWeight="Bold" Height="30" Margin="1050,62,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="Black" Background="Green" Click="GenerateReport_Click" Width="138" />
+            <Button x:Name="Select_AnalogRecorded_Data" x:FieldModifier="public"  Content="SelectAnalogData"  BorderThickness="2" BorderBrush="Black" FontSize="18" Background="Green" FontWeight="Bold" Visibility="Collapsed" HorizontalAlignment="Left" Height="30" Margin="511,125,0,0" VerticalAlignment="Top" Width="155" Click="Select_AnalogRecorded_Data_Click" />
+
+            <Button  x:Name="Analysis_Log" Visibility="Visible" FontSize="18" FontWeight="Bold" Height="30" Content="Analysis_Log" HorizontalAlignment="Left" Margin="940,92,0,0" BorderThickness="2" BorderBrush="Black" Background="Green" VerticalAlignment="Top" Width="111" Click="Analysis_Log_Click" MouseRightButtonDown="Show_Analysis_Log"/>
+            <Button  x:Name="Test_SetUp" Visibility="Visible" FontSize="18" FontWeight="Bold" Height="30" Content="Test_SetUp" HorizontalAlignment="Left" Margin="938,61,0,0" BorderThickness="2" BorderBrush="Black" Background="Green" VerticalAlignment="Top" Width="112"  Click="Test_SetUp_Click"/>
+            <Button x:Name="saveSession" Content="SaveSession" FontSize="18" FontWeight="Bold" Height="30" Margin="1051,93,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" BorderBrush="Black" Background="Green" Width="137" Click="SaveSession_Click" />
+            <Button  x:Name="generateCSV" x:FieldModifier="public" Content="CSV/Bin" Visibility="Visible" FontSize="18" HorizontalAlignment="Left"  FontWeight="Bold" BorderBrush="Black" Background="Green"  Margin="1074,125,0,0" VerticalAlignment="Top" Width="114" Height="29" Click="GenerateCSV_Click"/>
+
+            <Button x:Name="btn_feature" BorderThickness="2" FontWeight="Bold" BorderBrush="Black" FontSize="18" Background="Green" Content="Select Features" HorizontalAlignment="Left" Margin="201,26,0,0" VerticalAlignment="Top" Width="132" Height="30" Click="Btn_feature_Click"/>
+            <Popup x:Name="FeaturesPopUp" PlacementTarget="{Binding ElementName=btn_feature }" Placement="Bottom" StaysOpen="False">
+                <Border Background="White" BorderBrush="Gray" BorderThickness="1">
+                    <StackPanel>
+                        <CheckBox Content="syncMilBus" Tag="btn_SyncMilBus" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="syncArinc" Tag="btn_SyncArinc" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="syncDiscrete" Tag="btn_SyncDiscrete" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="syncAnalog" Tag="btn_SyncAnalog" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="syncInterface" Tag="btn_SyncParameters" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="syncSlider" Tag="btn_SyncSlider" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="milBusDecode" Tag="call_MilBusDecode" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="arincDecode" Tag="call_ArincDecode" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="discreteDecode" Tag="call_DiscreteDecode" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="analogDecode" Tag="call_AnalogDecode" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="select_MilBusFile" Tag="Select_MilBusRecorded_Data" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="select_ArincFile" Tag="Select_ArincRecorded_Data" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="select_DiscreteFile" Tag="Select_DiscreteRecorded_Data" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="select_AnalogFile" Tag="Select_AnalogRecorded_Data" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="KAM500Replay" Tag="KAM500Replay" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                        <CheckBox Content="generateCSV/Bin" Tag="generateCSV" Checked="Feature_Checked" Unchecked="Feature_unChecked"/>
+                    </StackPanel>
+                </Border>
+            </Popup>
+
+        </Grid>
+
+        <GridSplitter x:Name="bottomGridSplitter" x:FieldModifier="public" Grid.Row="1"  Height="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" ShowsPreview="True" Background="White"/>
+
+
+
+    </Grid>
+</Window>

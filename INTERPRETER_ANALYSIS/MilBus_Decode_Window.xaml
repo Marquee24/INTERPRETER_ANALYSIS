@@ -1,0 +1,1184 @@
+﻿<Window x:Class="INTERPRETER_ANALYSIS.MilBus_Decode_Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:INTERPRETER_ANALYSIS"
+        mc:Ignorable="d"
+        Title="MilBus_Decode_Window" Height="450" Width="800">
+    <Viewbox Stretch="Fill" StretchDirection="Both">
+        <Grid>
+
+            <Grid  Margin="5,-15,37,707"  >
+                <Button x:Name="next_button" Background="Green" FontWeight="Bold" BorderThickness="2" BorderBrush="Black"  Content="Next Record" FontSize="20" HorizontalAlignment="Left" Height="48" Margin="1219,27,0,0" VerticalAlignment="Top" Width="164" Click="Next_button_ClickMilBus"/>
+                <Button x:Name="previous_button" Background="Green"   BorderThickness="2" BorderBrush="Black"  FontWeight="Bold" Content="Previous Record" FontSize="20" HorizontalAlignment="Left" Height="48" Margin="1033,28,0,0" VerticalAlignment="Top" Width="164" Click="Previous_button_ClickMilBus" />
+                <TextBox HorizontalAlignment="Left" BorderThickness="2" BorderBrush="Black" Background="Green"  Height="30" Margin="457,66,0,0" Foreground="Black"  TextWrapping="Wrap" Text="CmdID_2" VerticalAlignment="Top" Width="110" FontWeight="Bold" FontSize="20" RenderTransformOrigin="-0.319,0.567"/>
+                <TextBox  x:Name="CmdID_2" HorizontalAlignment="Left" BorderBrush="Black"  Background="Bisque" FontSize="20" Height="30" Margin="579,65,0,0" Foreground="Black" TextWrapping="Wrap" Text=" " BorderThickness="2" VerticalAlignment="Top" Width="232" FontWeight="Bold" RenderTransformOrigin="0.09,0.617"/>
+                <Button x:Name="closeMilBusWindow" Background="Coral" FontWeight="Bold" BorderThickness="2" BorderBrush="Black" Content="Back" HorizontalAlignment="Left" Margin="1410,27,0,0" VerticalAlignment="Top" Width="83" Height="46" Click="CloseMilBusDecodeWindow_Click"/>
+                <TextBox HorizontalAlignment="Left" BorderThickness="2" BorderBrush="Black"  Background="Green"  Height="30" Margin="59,66,0,0" Foreground="Black"  TextWrapping="Wrap" Text="CmdID_1" VerticalAlignment="Top" Width="110" FontWeight="Bold" FontSize="20" RenderTransformOrigin="-0.319,0.567" Grid.Column="1"/>
+                <TextBox  x:Name="CmdID_1" HorizontalAlignment="Left" BorderBrush="Black"  Background="Bisque" FontSize="20" Height="30" Margin="196,67,0,0" Foreground="Black" TextWrapping="Wrap" Text=" " BorderThickness="2" VerticalAlignment="Top" Width="233" FontWeight="Bold" RenderTransformOrigin="0.09,0.617" Grid.ColumnSpan="2" Grid.Column="1"/>
+
+            </Grid>
+            <Grid  Margin="6,110,-12,166" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <DataGrid Name="MilFormate_Decode" Visibility="Visible" BorderThickness="3" IsReadOnly="True" CanUserSortColumns="False" AutoGenerateColumns="False" FontWeight="SemiBold" FontSize="20" Background="White" Margin="13,-3,24,45" Grid.RowSpan="2" SelectionChanged="MilFormate_Decode_SelectionChanged" >
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="" Binding="{Binding paramName}"  Width="300">
+                        </DataGridTextColumn>
+
+
+                        <DataGridTextColumn Header="" Binding="{Binding Reg_SA_Label}"  Width="150">
+                        </DataGridTextColumn>
+
+
+
+
+
+                        <DataGridTextColumn Header="1" Binding="{Binding bit_1}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="2" Binding="{Binding bit_2}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="3" Binding="{Binding bit_3}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="4" Binding="{Binding bit_4}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="5" Binding="{Binding bit_5}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="6" Binding="{Binding bit_6}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="7" Binding="{Binding bit_7}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="8" Binding="{Binding bit_8}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="9" Binding="{Binding bit_9}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="10" Binding="{Binding bit_10}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="11" Binding="{Binding bit_11}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="12" Binding="{Binding bit_12}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="13" Binding="{Binding bit_13}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="14" Binding="{Binding bit_14}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="15" Binding="{Binding bit_15}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="16" Binding="{Binding bit_16}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="17" Binding="{Binding bit_17}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="18" Binding="{Binding bit_18}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="19" Binding="{Binding bit_19}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="20" Binding="{Binding bit_20}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="21" Binding="{Binding bit_21}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="22" Binding="{Binding bit_22}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="23" Binding="{Binding bit_23}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="24" Binding="{Binding bit_24}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="25" Binding="{Binding bit_25}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="26" Binding="{Binding bit_26}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="27" Binding="{Binding bit_27}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="28" Binding="{Binding bit_28}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="29" Binding="{Binding bit_29}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="30" Binding="{Binding bit_30}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="31" Binding="{Binding bit_31}"  Width="31">
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="32" Binding="{Binding bit_32}"  Width="31">
+                        </DataGridTextColumn>
+
+
+
+                        <!--<DataGridTextColumn Header="Data" Binding="{Binding data}"      Width="45"/>-->
+                        <DataGridTextColumn Header="" Binding="{Binding startBit}"  Width="62" />
+                        <DataGridTextColumn Header="" Binding="{Binding width}"  Width="54"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+                <DataGrid Name="decodedWindow" Visibility="Visible" BorderThickness="3" IsReadOnly="True" CanUserSortColumns="False" AutoGenerateColumns="False" FontWeight="SemiBold" FontSize="20" Background="White"  SelectionMode="Extended" SelectionUnit="FullRow" SelectionChanged="decodedWindow_SelectionChangedMilBus" Margin="6,33,24,8" Grid.RowSpan="2">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Param__Name" Binding="{Binding paramName}"  Width="300">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+
+
+                        <DataGridTextColumn Header="Reg_SA_Label" Binding="{Binding Reg_SA_Label}"  Width="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <!--<Condition Binding="{Binding paramName}"  Value="paramName "/>-->
+                                                <Condition Binding="{Binding RelativeSource= {RelativeSource AncestorType=DataGridRow}, Path= IsSelected}" Value="True"/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+
+
+
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_1}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_1}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_1}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_1}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_2}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_2}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_2}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_2}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_3}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_3}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_3}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_3}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="15" Binding="{Binding bit_4}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_4}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_4}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_4}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="14" Binding="{Binding bit_5}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_5}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_5}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_5}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="13" Binding="{Binding bit_6}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_6}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_6}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_6}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="12" Binding="{Binding bit_7}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_7}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_7}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_7}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="11" Binding="{Binding bit_8}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_8}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_8}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_8}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="10" Binding="{Binding bit_9}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_9}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_9}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_9}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="9" Binding="{Binding bit_10}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_10}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_10}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_10}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="8" Binding="{Binding bit_11}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_11}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_11}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_11}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="7" Binding="{Binding bit_12}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_12}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_12}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_12}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="6" Binding="{Binding bit_13}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_13}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_13}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_13}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="5" Binding="{Binding bit_14}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_14}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_14}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_14}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="4" Binding="{Binding bit_15}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_15}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_15}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_15}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="3" Binding="{Binding bit_16}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_16}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_16}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_16}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="2" Binding="{Binding bit_17}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_17}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_17}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_17}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="1" Binding="{Binding bit_18}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_18}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_18}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_18}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="0" Binding="{Binding bit_19}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_19}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_19}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_19}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_20}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_20}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_20}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_20}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_21}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_21}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_21}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_21}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_22}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_22}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_22}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_22}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_23}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_23}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_23}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_23}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_24}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_24}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_24}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_24}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_25}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_25}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_25}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_25}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_26}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_26}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_26}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_26}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_27}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_27}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_27}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_27}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_28}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_28}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_28}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_28}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_29}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_29}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_29}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_29}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_30}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_30}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_30}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_30}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_31}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_31}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_31}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_31}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="" Binding="{Binding bit_32}"  Width="31">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_32}"  Value="1 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_32}"  Value="0 "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding bit_32}"  Value="   "/>
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Background" Value="Yellow"/>
+                                            <Setter Property="Foreground" Value="Black"/>
+                                        </MultiDataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="StartBit" Binding="{Binding startBit}" Width="80" />
+                        <DataGridTextColumn Header="Width" Binding="{Binding width}"  Width="80"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </Grid>
+
+
+            <Grid Margin="30,0,19,10" HorizontalAlignment="Center" VerticalAlignment="Bottom" Width="1583">
+                <Label Content="MinValue"  BorderThickness="2"  BorderBrush="Black" FontWeight="Bold"  HorizontalAlignment="Left" Margin="12,116,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.472,1.904" FontSize="15" Width="87" Height="33" />
+                <TextBox  x:Name="minVal" HorizontalAlignment="Left"  BorderBrush="Black"  BorderThickness="2"   Height="33" Margin="117,116,0,0" Foreground="Black"  TextWrapping="Wrap" Text=" " VerticalAlignment="Top" Width="124" FontWeight="Medium" FontSize="20" RenderTransformOrigin="0.508,0.829"/>
+
+                <TextBox  x:Name="maxVal"  HorizontalAlignment="Left"  BorderBrush="Black"  BorderThickness="2"   Height="34" Margin="390,114,0,0" Foreground="Black"  TextWrapping="Wrap" Text=" " VerticalAlignment="Top" Width="124" FontWeight="Medium" FontSize="20"/>
+                <Label Content="MaxValue"  FontWeight="Bold"  BorderThickness="2"  BorderBrush="Black"  HorizontalAlignment="Left" Margin="275,112,0,0" VerticalAlignment="Top"  RenderTransformOrigin="0.472,1.904" FontSize="15" Height="35" Width="101" />
+
+                <Label Content="Hex Data"  BorderThickness="2"  BorderBrush="Black"  FontWeight="Bold" HorizontalAlignment="Left" Margin="12,67,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.472,1.904" FontSize="15" Width="89" Height="35" />
+
+                <Label Content="Source"  FontWeight="Bold"  BorderThickness="2"  BorderBrush="Black" HorizontalAlignment="Left" VerticalAlignment="Top"  Margin="12,17,0,0"  FontSize="15" Width="90" RenderTransformOrigin="0.5,0.5"  Height="33"/>
+
+                <TextBox  x:Name="source" HorizontalAlignment="Left"   BorderBrush="Black"  BorderThickness="2"    Height="30" Margin="117,17,0,0" Foreground="Black"  TextWrapping="Wrap" Text=" " VerticalAlignment="Top" Width="124" FontWeight="Medium" FontSize="20"/>
+                <TextBox  x:Name="destination" HorizontalAlignment="Left"   BorderBrush="Black"  BorderThickness="2"   Height="32" Margin="388,17,0,0" Foreground="Black"  TextWrapping="Wrap" Text=" " VerticalAlignment="Top" Width="124" FontWeight="Medium" FontSize="20"/>
+                <Label Content="Destination" FontWeight="Bold"  Height="33" VerticalAlignment="Top" BorderThickness="2"  BorderBrush="Black" HorizontalAlignment="Left" Margin="273,17,0,0"  FontSize="15" Width="103"/>
+                <Label Content="MSB" FontWeight="Bold" VerticalAlignment="Top"  Visibility="Collapsed" Height="35" BorderThickness="2"  BorderBrush="Black" HorizontalAlignment="Left" Margin="453,115,0,0"  FontSize="15" Width="103" RenderTransformOrigin="0.519,0.154"/>
+                <TextBox  x:Name="MSB" HorizontalAlignment="Left"  BorderBrush="Black"  Visibility="Collapsed" BorderThickness="2"   Height="34" Margin="568,116,0,0" Foreground="Black"  TextWrapping="Wrap" Text=" " VerticalAlignment="Top" Width="124" FontWeight="Medium" FontSize="20"/>
+                <TextBox  x:Name="data" HorizontalAlignment="Left"  BorderBrush="Black"  BorderThickness="2"   Height="35" Margin="117,67,0,0" Foreground="Black"  TextWrapping="Wrap" Text=" " VerticalAlignment="Top" Width="124" FontWeight="Medium" FontSize="20"/>
+                <TextBox  x:Name="Dec_Data" BorderBrush="Black"  BorderThickness="2"   HorizontalAlignment="Left"   Height="36" Margin="389,65,0,0" Foreground="Black"  TextWrapping="Wrap" Text=" " VerticalAlignment="Top" Width="124" FontWeight="Medium" FontSize="20"/>
+                <Label Content="DecimalData"  Height="35" VerticalAlignment="Top" FontWeight="Bold"  BorderThickness="2"  BorderBrush="Black" HorizontalAlignment="Left" Margin="274,65,0,0"  FontSize="15" Width="103"/>
+                <Label Content="Raw Data" VerticalAlignment="Top"  Height="33" FontWeight="Bold"  BorderThickness="2"  BorderBrush="Black" HorizontalAlignment="Left" Margin="539,16,0,0"  FontSize="15" Width="81"/>
+                <DataGrid  x:Name="wordsGrid" FontSize="20" FontWeight="SemiBold"  Height="144" Margin="631,4,245,0" VerticalAlignment="Top" SelectionChanged="WordsGrid_SelectionChangedMilBus">
+
+                </DataGrid>
+
+            </Grid>
+
+        </Grid>
+    </Viewbox>
+</Window>

@@ -1,0 +1,59 @@
+﻿<Window x:Class="INTERPRETER_ANALYSIS.Configure_Analysis"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:INTERPRETER_ANALYSIS"
+        mc:Ignorable="d"
+        Title="Configure_Analysis" Height="450" Width="800">
+    <Viewbox Stretch="Fill" StretchDirection="Both">
+        <Grid>
+            <Button x:Name="Configure_Header" Background="Green" FontSize="20" FontWeight="Bold" Content="Configure__Header" HorizontalAlignment="Left" Margin="369,11,0,0" VerticalAlignment="Top" Width="186" Click="Configure_Header_Click"/>
+            <Button x:Name="Configure_TestSetUP" Background="Green" FontSize="20" FontWeight="Bold" Content="Configure__TestSetUP" HorizontalAlignment="Left" Margin="587,10,0,0" VerticalAlignment="Top" Width="200" Click="Configure_TestSetUP_Click"/>
+            <Button x:Name="Configure_ICD"  Background="Green" FontSize="20" FontWeight="Bold" Content="Configure__ICD" HorizontalAlignment="Left" Margin="182,11,0,0" VerticalAlignment="Top" Width="151" Click="Configure_ICD_Click"/>
+
+            <Grid x:Name="headersGrid" Visibility="Collapsed"  Background="White" Margin="19,73,16,54">
+                <TextBox x:Name="MilBusStatus" HorizontalAlignment="Left" Height="33" Margin="8,14,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="169" />
+                <Button x:Name="headersUpdated"  Content="OK" Background="Green" FontSize="19" FontWeight="Bold" HorizontalAlignment="Left" Margin="668,258,0,0" VerticalAlignment="Top" Width="55" Click="HeadersUpdated_Click" Height="25"/>
+                <DataGrid  x:Name="milBusDataGrid" ItemsSource="{Binding milbusheaderIndexList}" AutoGenerateColumns="False" HorizontalAlignment="Left"  Height="178" Margin="6,76,0,0" VerticalAlignment="Top" Width="172" SelectionChanged="MilBusDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="MilBusHeaders" Header="Headers" Binding="{Binding Headers}" Foreground="Black" FontWeight="SemiBold"   Width="120" />
+                        <DataGridTextColumn Header="Index" Binding="{Binding Index,UpdateSourceTrigger=PropertyChanged}" Foreground="Black" FontWeight="SemiBold"  Width="50" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBox x:Name="ArincStatus" HorizontalAlignment="Left" Height="33" Margin="188,14,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="169" />
+
+                <DataGrid x:Name="arincDataGrid"  ItemsSource="{Binding arincheaderIndexList}" AutoGenerateColumns="False" HorizontalAlignment="Left" Height="178" Margin="187,75,0,0" VerticalAlignment="Top" Width="172" SelectionChanged="ArincDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="ArincHeaders" Header="Headers" Binding="{Binding Headers}" Foreground="Black" FontWeight="SemiBold"   Width="120" />
+                        <DataGridTextColumn Header="Index" Binding="{Binding Index, UpdateSourceTrigger=PropertyChanged}" Foreground="Black" FontWeight="SemiBold"  Width="50" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <Button x:Name="saveToDb" Content="Save To DB" Background="Green" FontSize="19" FontWeight="Bold" HorizontalAlignment="Left" Margin="542,257,0,0" VerticalAlignment="Top" Width="116" Height="26" Click="SaveToDb_Click" />
+                <TextBox x:Name="DiscreteStatus" HorizontalAlignment="Left" Height="33" Margin="373,14,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="169" />
+                <DataGrid x:Name="discreteDataGrid"  ItemsSource="{Binding discreteheaderIndexList}" AutoGenerateColumns="False" HorizontalAlignment="Left" Height="178" Margin="371,75,0,0" VerticalAlignment="Top" Width="173" SelectionChanged="DiscreteDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="ArincHeaders1" Header="Headers" Binding="{Binding Headers}" Foreground="Black" FontWeight="SemiBold"   Width="120" />
+                        <DataGridTextColumn Header="Index" Binding="{Binding Index, UpdateSourceTrigger=PropertyChanged}" Foreground="Black" FontWeight="SemiBold"  Width="50" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBox x:Name="AnalogStatus" HorizontalAlignment="Left" Height="33" Margin="555,14,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="167" />
+                <DataGrid x:Name="analogDataGrid"  ItemsSource="{Binding analogheaderIndexList}" AutoGenerateColumns="False" HorizontalAlignment="Left" Height="178" Margin="555,75,0,0" VerticalAlignment="Top" Width="172" SelectionChanged="AnalogDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="ArincHeaders2" Header="Headers" Binding="{Binding Headers}" Foreground="Black" FontWeight="SemiBold"   Width="120" />
+                        <DataGridTextColumn Header="Index" Binding="{Binding Index, UpdateSourceTrigger=PropertyChanged}" Foreground="Black" FontWeight="SemiBold"  Width="50" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+            </Grid>
+            <Grid x:Name="ICDgrid" Visibility="Collapsed"  Background="White" Margin="150,183,262,195">
+                <ComboBox  x:Name="LRUICDList" Text="Select ICD"  FontSize="20" HorizontalAlignment="Left" Margin="317,82,0,0" VerticalAlignment="Top" Width="133" Height="36" SelectionChanged="LRUICDList_SelectionChanged"/>
+                <Label x:Name="icdLabel" Content="ICD" FontSize="20" Background="Green" FontWeight="Bold"  HorizontalAlignment="Left" Margin="247,80,0,0" VerticalAlignment="Top" Width="44"/>
+                <Button x:Name="ICDSelected"  Content="OK" Background="Green" FontSize="20" FontWeight="Bold" HorizontalAlignment="Left" Margin="604,254,0,0" VerticalAlignment="Top" Width="75" Click="ICDSelected_Click"/>
+
+            </Grid>
+            <Button x:Name="selectSessions" Content="Select Session" Background="Green" FontSize="20" FontWeight="Bold"  Margin="742,615,171,4"  Width="177" Click="SelectSessions_Click" />
+            <Button x:Name="backTO_AnalysisTool" Background="Brown" Content="Back" HorizontalAlignment="Left" Margin="999,7,0,0" VerticalAlignment="Top" Width="75" Height="35" Click="BackTo_AnalysisTool_Click"/>
+        </Grid>
+    </Viewbox>
+</Window>
